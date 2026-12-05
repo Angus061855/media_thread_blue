@@ -1,0 +1,16 @@
+{
+  "name": "as-threads-evening-dispatch",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-05",
+  "vars": {
+    "ENABLED": "true"
+  },
+  "triggers": {
+    "crons": [
+      "*/5 10-13 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
