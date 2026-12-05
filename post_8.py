@@ -225,7 +225,7 @@ def update_status(page_id, status="已發"):
         "Content-Type": "application/json",
     }
 
-    requests.patch(
+    response = requests.patch(
         url,
         headers=headers,
         json={
@@ -239,6 +239,8 @@ def update_status(page_id, status="已發"):
         },
         timeout=30
     )
+
+    response.raise_for_status()
 
 
 def clean_text(text):
@@ -547,10 +549,7 @@ if __name__ == "__main__":
             "主題為空，這筆跳過。"
         )
 
-        update_status(
-            page_id,
-            "失敗"
-        )
+        print("保留原有待發狀態；Notion 未定義失敗選項")
 
         send_telegram(
             "❌ Blue 8 抽到空白主題，已標記失敗"
@@ -601,10 +600,7 @@ if __name__ == "__main__":
         print(error_msg)
         print(f"錯誤原因：{str(e)}")
     
-        update_status(
-            page_id,
-            "失敗"
-        )
+        print("保留原有待發狀態；Notion 未定義失敗選項")
 
         send_telegram(
             error_msg
